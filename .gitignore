@@ -1,0 +1,14 @@
+# 開発・検証用（GitHub Pages には不要）
+node_modules/
+package.json
+package-lock.json
+_*.mjs
+*.tmp
+
+# 実図面の参照画像（機密配慮で公開リポジトリに含めない／アプリ動作には不要）
+refs/
+
+# 検証スクショ
+v_*.png
+g_*.png
+mob*.png
