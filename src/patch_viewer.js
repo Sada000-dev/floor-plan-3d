@@ -1,4 +1,4 @@
-// 既存ビューア（index.orig.html）に4案切替・家相オーバーレイ・ガイドラインを組み込み、index.html を出力する
+// 既存ビューア（index.orig.html）に5案切替・家相オーバーレイ・ガイドラインを組み込み、index.html を出力する
 const fs = require('fs');
 const path = require('path');
 const SRC = path.join(__dirname, 'index.orig.html');
@@ -26,7 +26,7 @@ function repRange(startMark, endMark, b) {
 
 /* ---------- head ---------- */
 rep('<meta name="claude:search" content="木造2階建て住宅の間取りを図面の柱芯寸法から再現した3Dビューア。',
-  '<meta name="claude:search" content="木造2階建て住宅の間取りを図面の柱芯寸法から再現した3Dビューア。既存図面と新しい間取り3案（LDK最大化・家事収納最大化・総合バランス）を切り替え、子ども部屋の将来間仕切り、家相（鬼門・裏鬼門・正中線・四隅線）の重ね表示、面積・動線・収納・採光の指標を見比べられる。');
+  '<meta name="claude:search" content="木造2階建て住宅の間取りを図面の柱芯寸法から再現した3Dビューア。既存図面と新しい間取り4案（LDK最大化・家事収納最大化・総合バランス・家相優先）を切り替え、子ども部屋の将来間仕切り、家相（鬼門・裏鬼門・正中線・四隅線）の重ね表示、面積・動線・収納・採光の指標を見比べられる。');
 
 /* ---------- CSS ---------- */
 rep('@media (prefers-reduced-motion:reduce){#hint{transition:none}}\n</style>', `@media (prefers-reduced-motion:reduce){#hint{transition:none}}
@@ -63,7 +63,7 @@ body.walk #planbar{display:none}
 rep('<header id="title" class="glass"><h1>楠井様邸</h1><p id="subtitle">外観 ・ 図面 R8/11/30 柱芯寸法</p></header>',
   `<header id="title" class="glass"><h1 id="ttl">楠井様邸</h1><p id="subtitle">外観 ・ 図面 R8/11/30 柱芯寸法</p></header>
 <div id="planbar">
-  <div class="segs" id="pseg" role="group" aria-label="間取り案"><button data-p="existing">既存</button><button data-p="A" aria-label="A案">A</button><button data-p="B" aria-label="B案">B</button><button data-p="C" aria-label="C案">C</button></div>
+  <div class="segs" id="pseg" role="group" aria-label="間取り案"><button data-p="existing">既存</button><button data-p="A" aria-label="A案">A</button><button data-p="B" aria-label="B案">B</button><button data-p="C" aria-label="C案">C</button><button data-p="D" aria-label="D案">D</button></div>
   <div class="r2"><div class="segs" id="phseg" role="group" aria-label="子ども部屋"><button data-ph="now">現在</button><button data-ph="future">将来</button></div><button class="btn" id="guidebtn">案の説明</button></div>
 </div>`);
 rep('<button id="t-wall" title="壁の高さ">',
@@ -71,7 +71,7 @@ rep('<button id="t-wall" title="壁の高さ">',
 rep('<li><b>日照</b>：',
   '<li>左上の <b>既存／A／B／C</b> で間取り案を切り替え。「現在／将来」は子ども部屋を一体で使う状態と間仕切った状態。「案の説明」で狙い・数値指標・確認事項を表示</li>\n    <li><b>家相</b>：各階の中心、鬼門・裏鬼門（各60°）、正中線・四隅線を床に重ねます。赤枠はその方位で抵触する設備・部屋。方位はコンパスで A／B を切替</li>\n    <li><b>日照</b>：');
 rep('キッチン奥の構造壁は全高、小屋裏への階段は1F階段の真上に重ねた想定です。</p>',
-  'キッチン奥の構造壁は全高、小屋裏への階段は1F階段の真上に重ねた想定です。A・B・C案はAIによる計画段階の案で、構造・法規・設備は設計士の確認が必要です。</p>');
+  'キッチン奥の構造壁は全高、小屋裏への階段は1F階段の真上に重ねた想定です。A〜D案はAIによる計画段階の案で、構造・法規・設備は設計士の確認が必要です。</p>');
 
 /* ---------- データ ---------- */
 repRange('<script type="application/json" id="plan">', '</script>\n\n<script type="importmap">',
@@ -82,7 +82,7 @@ rep(`const PLAN = JSON.parse($('#plan').textContent);
 const LV = ['1F', '2F', 'R'];
 const LEV = PLAN.levels;`, `const PLANS = JSON.parse($('#plans').textContent);
 const HA = window.HouseAnalysis;
-const PKEYS = ['existing', 'A', 'B', 'C'];
+const PKEYS = ['existing', 'A', 'B', 'C', 'D'];
 const LV = ['1F', '2F', 'R'];
 const LEV = PLANS.existing.levels;
 const VIEW_KEY = 'kusui-house-3d.view';

@@ -236,7 +236,7 @@ function guideBody(M) {
   const light = M.light.map(l => `<tr><td>${esc(l.name)} <small>${l.lv}</small></td><td class="n">${f2(l.need)}㎡</td><td class="n">${f2(l.have)}㎡${l.sky ? '<br><small>天窓含む</small>' : ''}</td><td class="n">${f1(l.ratio)}倍</td></tr>`).join('');
   const attic = HA.storage(P).attic, ladder = P.fixtures.some(f => f.kind === 'ladder');
   return `<h3>狙い</h3><p class="note" style="font-size:13.5px;color:var(--ink)">${esc(meta.aim || '')}</p>
-    <h3>4案の比較</h3><p class="note">家具は図面の初期配置、子ども部屋は「現在」の状態で計算しています。</p><div id="cmp">${compareRows()}</div>
+    <h3>5案の比較</h3><p class="note">家具は図面の初期配置、子ども部屋は「現在」の状態で計算しています。</p><div id="cmp">${compareRows()}</div>
     <h3>既存からの主な変更</h3>${ul(meta.changes)}
     <h3>部屋の面積</h3><table class="tbl"><thead><tr><th>部屋</th><th class="n">壁芯</th><th class="n">内法（概算）</th></tr></thead><tbody>${areaRows}</tbody></table>
     <p class="note">内法は、壁の厚み（外壁150・内壁130mm）の半分を各辺から差し引いた概算です。</p>

@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 SHOTS = HERE / "shots"
-PLAN_KEYS = ("existing", "A", "B", "C")
+PLAN_KEYS = ("existing", "A", "B", "C", "D")
 LOAD_TIMEOUT_MS = 60000
 SETTLE_MS = 700
 MOBILE = {"width": 390, "height": 844}
@@ -50,10 +50,10 @@ def check_plans(page: Page, tag: str) -> None:
 
 def check_guide(page: Page, tag: str) -> None:
     """案の説明シートを開き、計算結果が出ることを確かめる。"""
-    page.click("#pseg button[data-p='C']")
+    page.click("#pseg button[data-p='D']")
     page.click("#guidebtn")
     page.wait_for_selector("#g-kaso", timeout=LOAD_TIMEOUT_MS)
-    shot(page, f"{tag}_guide_C")
+    shot(page, f"{tag}_guide_D")
     page.click("#g-kaso")
     page.wait_for_selector("#k-o", timeout=LOAD_TIMEOUT_MS)
     page.click("#k-o button[data-o='B']")

@@ -148,6 +148,12 @@ function crossFloor(plan) {
     const bad = above && ['wc', 'hall', 'stair'].includes(above.role);
     out.push({ name: '神棚の真上', ok: !bad, note: above ? `真上は2F「${above.name}」` : '真上は2Fなし（下屋）' });
   });
+  // 手書き図の注記「風呂は東・南・南東が吉」：浴室の中心の方位を両方位で見る
+  const GOOD_BATH = ['東', '南', '南東'];
+  (plan.kaso || []).filter(k => k.kind === 'bathroom').forEach(k => {
+    const c = center(plan, k.lv), p = centroid(shapeOf(k)), a = dirName(bearing(c, p, 'A')), b = dirName(bearing(c, p, 'B'));
+    out.push({ name: '浴室の方位（東・南・南東）', ok: GOOD_BATH.includes(a) && GOOD_BATH.includes(b), note: `方位A ${a}・方位B ${b}` });
+  });
   const wc1 = (plan.kaso || []).filter(k => k.kind === 'toilet' && k.lv === '1F');
   const door = plan.meta && plan.meta.entry;
   if (door) wc1.forEach(t => { const cc = centroid(shapeOf(t)); out.push({ name: '1F便器と玄関扉の直線距離', ok: null, note: `${Math.round(Math.hypot(cc[0] - door[0], cc[1] - door[1])).toLocaleString()} mm` }); });

@@ -3,7 +3,7 @@ const fs = require('fs');
 const HA = require('./analysis.js');
 const PLANS = require('./plans.json');
 const out = process.argv[2] || 'guideline.md';
-const KEYS = ['existing', 'A', 'B', 'C'];
+const KEYS = ['existing', 'A', 'B', 'C', 'D'];
 const JO = HA.JO;
 const STORE_NAME = { food: '食品', clothes: '衣類', daily: '日用品', entry: '玄関', attic: '小屋裏' };
 const STL = HA.STATUS_LABEL;
@@ -49,7 +49,7 @@ const sum = (M, ls) => { const v = ls.map(l => routeLen(M, l)); return v.some(x 
 const cmpRow = (label, fn) => [label, ...KEYS.map(k => fn(Ms[k]))];
 
 const L = [];
-L.push('# 楠井様邸 新間取り A・B・C 案 ガイドライン', '');
+L.push('# 楠井様邸 新間取り A〜D 案 ガイドライン', '');
 L.push('設計士との打合せ用の資料です。数値はすべて 3D ビューア（`index.html`）と同じ計算関数で図面データから出しています。', '');
 L.push('> **前提と留保**', '>',
   '> - AI が作った計画段階の案です。構造（耐震等級3・梁スパン）、法規（採光・小屋裏の扱い）、設備（配管勾配・換気）は設計士の確認が必要で、ここでは適合を断定していません。',
@@ -57,7 +57,7 @@ L.push('> **前提と留保**', '>',
   '> - 採光は窓の幅×高さの単純合計で、採光補正係数（隣地との距離）を入れていないため「要確認」です。',
   '> - 共通条件：外形・玄関扉・ポーチ・2F ベランダ・屋根は既存のまま。トップライトなし。キッチン Panasonic S W2700、カップボード W2700。子ども部屋は「現在（一体）」「将来（間仕切り）」の2状態。', '');
 
-L.push('## 4案の比較', '', '家具は図面の初期配置、子ども部屋は「現在」の状態で計算しています。', '');
+L.push('## 5案の比較', '', '家具は図面の初期配置、子ども部屋は「現在」の状態で計算しています。', '');
 L.push(tbl(['', ...KEYS.map(name)], [
   cmpRow('狙い', M => (M.P.meta.title || '').split('：').slice(1).join('：') || '比較の基準'),
   cmpRow('1F／2F 床面積', M => ['1F', '2F'].map(l => f2(HA.polyArea(M.P.outline[l]) / 1e6)).join('／') + '㎡'),
